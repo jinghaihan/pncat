@@ -55,6 +55,8 @@ pncat find
 
 Scans your workspace and lists dependencies that can be moved to catalogs.
 
+Exits with code `1` when dependencies need migration and `0` when none do. Use `pncat check` in CI or pre-commit hooks to check catalog rules without changing files. Add `-f` to also check existing catalog assignments against the rules.
+
 <p align='center'>
 <img src='./assets/detect.png' alt="detect" width='600' />
 </p>
