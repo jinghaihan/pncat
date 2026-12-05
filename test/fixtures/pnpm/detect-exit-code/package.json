@@ -1,0 +1,7 @@
+{
+  "name": "fixture-detect-exit-code",
+  "private": true,
+  "devDependencies": {
+    "is-number": "catalog:"
+  }
+}
