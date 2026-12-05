@@ -47,12 +47,13 @@ describe('detectCommand', () => {
   })
 
   it('prints detected changes and migration hint', async () => {
-    await detectCommand(createFixtureScenarioOptions('command-detect', {
+    const hasChanges = await detectCommand(createFixtureScenarioOptions('command-detect', {
       force: true,
       install: false,
       verbose: false,
     }))
 
+    expect(hasChanges).toBe(true)
     const noteMock = vi.mocked(p.note)
     expect(p.log.info).toHaveBeenCalledTimes(1)
     expect(noteMock).toHaveBeenCalledTimes(1)
@@ -63,11 +64,12 @@ describe('detectCommand', () => {
   })
 
   it('prints no-op message when no dependencies need migration', async () => {
-    await detectCommand(createFixtureScenarioOptions('command-detect-noop', {
+    const hasChanges = await detectCommand(createFixtureScenarioOptions('command-detect-noop', {
       install: false,
       verbose: false,
     }))
 
+    expect(hasChanges).toBe(false)
     expect(p.outro).toHaveBeenCalledWith(expect.stringContaining('no dependencies to migrate'))
     expect(p.note).not.toHaveBeenCalled()
   })

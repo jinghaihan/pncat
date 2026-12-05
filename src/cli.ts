@@ -63,7 +63,8 @@ async function runCliAction(mode: RangeMode, options: Partial<CommandOptions>): 
       await initCommand(config)
       break
     case 'detect':
-      await detectCommand(config)
+      if (await detectCommand(config))
+        process.exitCode = 1
       break
     case 'migrate':
       await migrateCommand(config)

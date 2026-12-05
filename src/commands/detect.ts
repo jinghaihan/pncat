@@ -6,14 +6,14 @@ import { WorkspaceManager } from '@/workspace-manager'
 import { resolveMigrate } from './migrate'
 import { renderChanges } from './shared'
 
-export async function detectCommand(options: CatalogOptions): Promise<void> {
+export async function detectCommand(options: CatalogOptions): Promise<boolean> {
   const workspace = new WorkspaceManager(options)
   const workspaceFilepath = await workspace.catalog.findWorkspaceFile()
   if (!workspaceFilepath) {
     const agent = options.agent || 'pnpm'
     const filename = PACKAGE_MANAGER_CONFIG[agent].filename
     p.outro(c.yellow(`no ${filename} found, aborting`))
-    return
+    return false
   }
 
   await workspace.loadPackages()
@@ -29,7 +29,7 @@ export async function detectCommand(options: CatalogOptions): Promise<void> {
 
   if (changedDeps.length === 0) {
     p.outro(c.yellow('no dependencies to migrate, aborting'))
-    return
+    return false
   }
 
   p.log.info(`found ${c.yellow(changedDeps.length)} dependencies to migrate`)
@@ -47,6 +47,7 @@ export async function detectCommand(options: CatalogOptions): Promise<void> {
   }
 
   p.outro(c.green('detect complete'))
+  return true
 }
 
 function createDisplayPackages(
